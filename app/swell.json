@@ -4,7 +4,6 @@
   "type": "theme",
   "version": "0.1.0",
   "description": "A minimal, airy theme that gives every product room to breathe",
-  "price": 0,
   "preview_src": "assets/preview.png",
   "preview_mobile_src": "assets/preview-mobile.png",
   "theme": {

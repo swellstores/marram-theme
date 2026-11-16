@@ -13,8 +13,8 @@
       "id": "belief",
       "type": "statement",
       "props": {
-        "label": "What we believe",
-        "sentence": "Fewer, better things. Made well, sold plainly, and kept for years.",
+        "label": "Our story",
+        "sentence": "Learn more about who we are and what we make.",
         "align": "offset",
         "tone": "raised"
       }

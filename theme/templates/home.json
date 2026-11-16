@@ -6,7 +6,7 @@
       "type": "open_hero",
       "props": {
         "heading": "",
-        "line": "A small range of everyday things, chosen with care and made to last.",
+        "line": "Discover our latest products.",
         "link_label": "Shop all",
         "link_href": "/products",
         "image_place": "below",
@@ -61,7 +61,7 @@
       "type": "statement",
       "props": {
         "label": "About us",
-        "sentence": "We keep the range small and the details right, so everything here earns its place.",
+        "sentence": "Learn more about who we are and what we make.",
         "align": "offset"
       }
     },
@@ -76,8 +76,8 @@
       "id": "letters",
       "type": "email_signup",
       "props": {
-        "heading": "Letters",
-        "text": "New arrivals and the occasional note. Nothing more.",
+        "heading": "Stay in touch",
+        "text": "Sign up to get emails from us.",
         "button_label": "Subscribe",
         "background_colour": "#dfe3dc",
         "text_colour": "#1c1f1d"
