@@ -11,7 +11,7 @@ import { Container, Icon, Image, pricesHiddenFor, ProductInfo } from 'ui-kit';
 // quantity box" (site.theme_settings.product_quantity) still hides the Quantity block. On a phone: the photo, the photo
 // links in a row, then the details. Everything about the product is the store's; nothing without one. The retired
 // fields are what blocks hold now (Pairs with, the Details table, collapsible rows); a template from before blocks gets
-// the default blocks (the platform's lazy migration) and its old values for them are not shown.
+// the default blocks (the platform's lazy migration) with its old values carried into them (migrate).
 export const schema = {
   label: 'Product focus',
   fields: [
@@ -39,6 +39,11 @@ export const schema = {
       { type: 'product_description' }, { type: 'bundle_items' }, { type: 'details_table' },
     ],
     required: ['add_to_cart'],
+    migrate: [
+      { block: 'pairs_with', props: { products: 'pairs' } },
+      { block: 'details_table', when: { show_attributes: 'hide' }, hide: true },
+      { add: 'collapsible_row', items: 'fine_print', props: { title: 'name', text: 'words' }, set: { open: 'closed' }, after: 'details_table' },
+    ],
   },
 } as const;
 
@@ -53,14 +58,15 @@ export const styles = `
 & .mr-facts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); margin: 0; font-size: var(--uk-text-sm); }
 & .mr-facts dt, & .mr-facts dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--uk-color-line); }
 & .mr-facts dt { color: var(--uk-color-text-muted); }
-& .mr-side [data-block-type="product_breadcrumbs"] > div { margin-bottom: var(--uk-space-5) !important; font-size: var(--uk-text-xs); }
+& .mr-side .uk-product-trail { margin-bottom: var(--uk-space-5); font-size: var(--uk-text-xs); }
 & .mr-side [data-block-type="product_title"] > .uk-heading { margin: 0 !important; font-size: var(--uk-heading-lg); }
-& .mr-side [data-block-type="product_rating"] > p { gap: 8px !important; margin: var(--uk-space-3) 0 0 !important; font-size: var(--uk-text-xs) !important; }
+& .mr-side .uk-product-rating { gap: 8px; margin: var(--uk-space-3) 0 0; font-size: var(--uk-text-xs); }
 & .mr-side [data-block-type="product_rating"] .uk-stars { display: inline-flex; color: var(--uk-color-highlight); }
 & .mr-side [data-block-type="product_rating"] .uk-stars svg { width: 12px; height: 12px; }
 & .mr-side .uk-product-info > [data-block-type="product_price"] ~ :is([data-block-type="variant_picker"], [data-block-type="purchase_options"], [data-block-type="product_quantity"], [data-block-type="add_to_cart"]) { margin-top: calc(var(--uk-space-5) - var(--uk-space-6)); }
 & .mr-noqty [data-block-type="product_quantity"] { display: none !important; }
-& .mr-side :is([data-block-type="pairs_with"], [data-block-type="bundle_items"]) h2 { font-family: var(--uk-font-body); font-weight: 500 !important; }
+& .mr-side .uk-pairs-heading { font-family: var(--uk-font-body); font-weight: 500; }
+& .mr-side [data-block-type="bundle_items"] h2 { font-family: var(--uk-font-body); font-weight: 500 !important; }
 & .mr-side [data-block-type="product_description"] > div { font-size: var(--uk-text-sm) !important; line-height: 1.75; }
 & .mr-side [data-block-type="bundle_items"] ul { display: block !important; line-height: 1.9; }
 & .mr-side [data-block-type="bundle_items"] a { text-underline-offset: auto !important; }
