@@ -59,7 +59,7 @@ export const styles = `
 & .mr-facts dt, & .mr-facts dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--uk-color-line); }
 & .mr-facts dt { color: var(--uk-color-text-muted); }
 & .mr-side .uk-product-trail { margin-bottom: var(--uk-space-5); font-size: var(--uk-text-xs); }
-& .mr-side [data-block-type="product_title"] > .uk-heading { margin: 0 !important; font-size: var(--uk-heading-lg); }
+& .mr-side [data-block-type="product_title"] > .uk-heading { margin: 0; font-size: var(--uk-heading-lg); }
 & .mr-side .uk-product-rating { gap: 8px; margin: var(--uk-space-3) 0 0; font-size: var(--uk-text-xs); }
 & .mr-side [data-block-type="product_rating"] .uk-stars { display: inline-flex; color: var(--uk-color-highlight); }
 & .mr-side [data-block-type="product_rating"] .uk-stars svg { width: 12px; height: 12px; }
