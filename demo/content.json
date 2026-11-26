@@ -2631,18 +2631,101 @@
       ],
       "sections": {
         "product": {
-          "fine_print": [
+          "_blocks": [
             {
-              "name": "Shipping",
-              "words": "Ships within two working days. $8, or free over $100, to the US and Canada."
+              "id": "product_breadcrumbs",
+              "type": "product_breadcrumbs",
+              "props": {}
             },
             {
-              "name": "Returns",
-              "words": "30 days to return anything unused. Breakages replaced, no need to send them back."
+              "id": "product_title",
+              "type": "product_title",
+              "props": {}
             },
             {
-              "name": "Made by hand",
-              "words": "Each piece varies a little in size, glaze and texture. That is part of it."
+              "id": "product_rating",
+              "type": "product_rating",
+              "props": {}
+            },
+            {
+              "id": "product_price",
+              "type": "product_price",
+              "props": {}
+            },
+            {
+              "id": "variant_picker",
+              "type": "variant_picker",
+              "props": {}
+            },
+            {
+              "id": "purchase_options",
+              "type": "purchase_options",
+              "props": {}
+            },
+            {
+              "id": "product_quantity",
+              "type": "product_quantity",
+              "props": {}
+            },
+            {
+              "id": "add_to_cart",
+              "type": "add_to_cart",
+              "props": {}
+            },
+            {
+              "id": "pairs_with",
+              "type": "pairs_with",
+              "props": {
+                "products": {
+                  "from": "up_sells",
+                  "limit": 3
+                }
+              }
+            },
+            {
+              "id": "product_description",
+              "type": "product_description",
+              "props": {}
+            },
+            {
+              "id": "bundle_items",
+              "type": "bundle_items",
+              "props": {}
+            },
+            {
+              "id": "details_table",
+              "type": "details_table",
+              "props": {}
+            },
+            {
+              "id": "collapsible_row",
+              "type": "collapsible_row",
+              "props": {
+                "title": "Shipping",
+                "text": "Ships within two working days. $8, or free over $100, to the US and Canada.",
+                "policies": "hide",
+                "open": "closed"
+              }
+            },
+            {
+              "id": "collapsible_row_2",
+              "type": "collapsible_row",
+              "props": {
+                "title": "Returns",
+                "text": "30 days to return anything unused. Breakages replaced, no need to send them back.",
+                "policies": "hide",
+                "open": "closed"
+              }
+            },
+            {
+              "id": "collapsible_row_3",
+              "type": "collapsible_row",
+              "props": {
+                "title": "Made by hand",
+                "text": "Each piece varies a little in size, glaze and texture. That is part of it.",
+                "policies": "hide",
+                "open": "closed"
+              }
             }
           ]
         }

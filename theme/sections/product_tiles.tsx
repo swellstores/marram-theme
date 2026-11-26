@@ -1,9 +1,9 @@
 import { useId } from 'react';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { ActiveFilters, Container, FilterForm, Icon, Image, Pagination, pricesHiddenFor, Price, QuickAdd, SignInForPrices, SortSelect, SwatchDot } from 'ui-kit';
+import { ActiveFilters, CardRating, Container, FilterForm, Icon, Image, Pagination, pricesHiddenFor, Price, QuickAdd, SignInForPrices, SortSelect, SwatchDot } from 'ui-kit';
 
 // Products set on pale tiles with a wide margin of air around each photo, the name and the price on one quiet line
-// beneath. On a collection or search page's own list it adds a slim bar with the count and the sort, a Filter
+// beneath, and a reviews app's rating under it (stars and the count; nothing without one). On a collection or search page's own list it adds a slim bar with the count and the sort, a Filter
 // disclosure (closed even while filters are chosen; the chosen ones show under it as removal links) and the pages, all
 // plain links and forms. Any other list shows nothing without products. The theme's card settings decide the second
 // photo on hover, the color dots and the quick add (site.theme_settings).
@@ -38,6 +38,8 @@ export const styles = `
 & .mr-card:focus-visible { outline: 1px solid var(--uk-color-ink); outline-offset: 6px; }
 & .mr-dots { display: flex; gap: 6px; margin: 10px 0 0; }
 & .mr-dots .uk-swatch { width: 10px; height: 10px; }
+& .mr-card .uk-card-rating { line-height: inherit; }
+& .mr-card .uk-card-rating .uk-stars svg { width: 11px; height: 11px; }
 @media (max-width: 900px) {
   & .mr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   & .mr-split { grid-template-columns: minmax(0, 1fr) !important; }
@@ -120,6 +122,7 @@ export default function ProductTiles(p: Props) {
                   {hidden ? null : <Price price={item.price} compare={item.compare_at} labels={{ was: t('product.was'), now: t('product.now') }} />}
                 </span>
               </span>
+              <CardRating rating={item.rating} label={(average, count) => t('product.rated', { average, count })} />
               {sold && t('product.sold_out') ? <span style={{ display: 'block', marginTop: 4, fontSize: 'var(--uk-text-xs)', letterSpacing: '.04em', color: 'var(--uk-color-text-muted)' }}>{t('product.sold_out')}</span> : null}
               {dots ? <Dots item={item} /> : null}
             </a>

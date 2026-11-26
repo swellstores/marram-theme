@@ -1,7 +1,8 @@
 import type { ProductData, SiteInfo, Translate } from 'ui-kit';
-import { Container, Icon, Image, pricesHiddenFor, Price, QuickAdd, SignInForPrices } from 'ui-kit';
+import { CardRating, Container, Icon, Image, pricesHiddenFor, Price, QuickAdd, SignInForPrices } from 'ui-kit';
 
-// One product given a whole band: its photo set on a wide pale plinth, with its name, price, a line from its
+// One product given a whole band: its photo set on a wide pale plinth, with its name, price, rating (a reviews app's;
+// nothing without one), a line from its
 // description and a link to its page beside it (plus a one-click add when the product has nothing to choose). All of
 // it comes from the product the merchant picks; nothing without one.
 export const schema = {
@@ -19,6 +20,8 @@ export const styles = `
 & .mr-spot--right > :first-child { order: 2; }
 & .mr-spot-more:hover svg { translate: 4px 0; }
 & .mr-spot-more svg { transition: translate .25s ease; }
+& .uk-card-rating { gap: 8px; margin: var(--uk-space-3) 0 0; line-height: inherit; }
+& .uk-card-rating .uk-stars svg { width: 11px; height: 11px; }
 @media (max-width: 900px) {
   & .mr-spot { grid-template-columns: minmax(0, 1fr); }
   & .mr-spot--right > :first-child { order: 0; }
@@ -48,6 +51,7 @@ export default function ProductSpotlight(p: Props) {
             <p style={{ margin: 'var(--uk-space-3) 0 0', fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-ink)' }}>
               {hidden ? <SignInForPrices pricesHidden={hidden} /> : <Price price={item.price} compare={item.compare_at} labels={{ was: t('product.was'), now: t('product.now') }} />}
             </p>
+            <CardRating rating={item.rating} label={(average, count) => t('product.rated', { average, count })} />
             {line ? <p style={{ margin: 'var(--uk-space-5) 0 0', maxWidth: '36ch', color: 'var(--uk-color-text-muted)' }}>{line}</p> : null}
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--uk-space-4) var(--uk-space-6)', marginTop: 'var(--uk-space-6)' }}>
               {p.quick_add !== 'hide' && !hidden ? <QuickAdd product={item} variant="primary" labels={{ add: t('product.add_to_cart'), choose: '', was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out') }} /> : null}
