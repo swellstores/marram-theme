@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
-import { ActiveFilters, Container, FilterForm, Icon, Image, Pagination, pricesHiddenFor, Price, QuickAdd, SignInForPrices, SortSelect, Stars, SwatchDot } from 'ui-kit';
+import { ActiveFilters, CardRating, Container, FilterForm, Icon, Image, Pagination, pricesHiddenFor, Price, QuickAdd, SignInForPrices, SortSelect, SwatchDot } from 'ui-kit';
 
 // Products set on pale tiles with a wide margin of air around each photo, the name and the price on one quiet line
 // beneath, and a reviews app's rating under it (stars and the count; nothing without one). On a collection or search page's own list it adds a slim bar with the count and the sort, a Filter
@@ -38,7 +38,8 @@ export const styles = `
 & .mr-card:focus-visible { outline: 1px solid var(--uk-color-ink); outline-offset: 6px; }
 & .mr-dots { display: flex; gap: 6px; margin: 10px 0 0; }
 & .mr-dots .uk-swatch { width: 10px; height: 10px; }
-& .mr-stars { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: var(--uk-text-xs); color: var(--uk-color-text-muted); }
+& .mr-card .uk-card-rating { line-height: inherit; }
+& .mr-card .uk-card-rating .uk-stars svg { width: 11px; height: 11px; }
 @media (max-width: 900px) {
   & .mr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   & .mr-split { grid-template-columns: minmax(0, 1fr) !important; }
@@ -52,20 +53,6 @@ type Props = {
   heading?: string; intro?: string; link_label?: string; link_href?: string; products?: ProductList | null;
   columns?: string; frame?: string; heading_place?: string; show_count?: string; show_sort?: string; show_filters?: string; tone?: string;
 };
-
-// A reviews app's rating (product.rating): five stars and the count, read out as one line; nothing without a rating.
-function Rating({ item, t, className }: { item: ProductData; t: Translate; className: string }) {
-  const r = item.rating;
-  if (!r || !(r.count > 0)) return null;
-  const words = t('product.rated', { average: Math.round(r.average * 10) / 10, count: r.count });
-  return (
-    <p className={className}>
-      <Stars average={r.average} size={11} />
-      <span aria-hidden="true">{`(${r.count})`}</span>
-      {words ? <span className="uk-visually-hidden">{words}</span> : null}
-    </p>
-  );
-}
 
 function Dots({ item }: { item: ProductData }) {
   const option = (item.options ?? []).find((o) => (o.choices ?? []).some((c) => c.swatch));
@@ -135,7 +122,7 @@ export default function ProductTiles(p: Props) {
                   {hidden ? null : <Price price={item.price} compare={item.compare_at} labels={{ was: t('product.was'), now: t('product.now') }} />}
                 </span>
               </span>
-              <Rating item={item} t={t} className="mr-stars" />
+              <CardRating rating={item.rating} label={(average, count) => t('product.rated', { average, count })} />
               {sold && t('product.sold_out') ? <span style={{ display: 'block', marginTop: 4, fontSize: 'var(--uk-text-xs)', letterSpacing: '.04em', color: 'var(--uk-color-text-muted)' }}>{t('product.sold_out')}</span> : null}
               {dots ? <Dots item={item} /> : null}
             </a>

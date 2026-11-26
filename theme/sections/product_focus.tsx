@@ -66,10 +66,10 @@ export const styles = `
 & .mr-side .uk-product-info > [data-block-type="product_price"] ~ :is([data-block-type="variant_picker"], [data-block-type="purchase_options"], [data-block-type="product_quantity"], [data-block-type="add_to_cart"]) { margin-top: calc(var(--uk-space-5) - var(--uk-space-6)); }
 & .mr-noqty [data-block-type="product_quantity"] { display: none !important; }
 & .mr-side .uk-pairs-heading { font-family: var(--uk-font-body); font-weight: 500; }
-& .mr-side [data-block-type="bundle_items"] h2 { font-family: var(--uk-font-body); font-weight: 500 !important; }
+& .mr-side .uk-bundle-heading { font-family: var(--uk-font-body); font-weight: 500; }
 & .mr-side [data-block-type="product_description"] > div { font-size: var(--uk-text-sm) !important; line-height: 1.75; }
-& .mr-side [data-block-type="bundle_items"] ul { display: block !important; line-height: 1.9; }
-& .mr-side [data-block-type="bundle_items"] a { text-underline-offset: auto !important; }
+& .mr-side .uk-bundle-items { display: block; line-height: 1.9; }
+& .mr-side .uk-bundle-items a { text-underline-offset: auto; }
 & .mr-side .uk-product-rows .uk-disclosure > summary { font-size: var(--uk-text-sm); font-weight: 400; }
 & .mr-side .uk-product-rows .uk-disclosure > summary .uk-icon { width: 14px; height: 14px; }
 & .mr-side .uk-product-rows .uk-disclosure > p { font-size: var(--uk-text-sm); }

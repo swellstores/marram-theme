@@ -1,5 +1,5 @@
 import type { ProductData, SiteInfo, Translate } from 'ui-kit';
-import { Container, Icon, Image, pricesHiddenFor, Price, QuickAdd, SignInForPrices, Stars } from 'ui-kit';
+import { CardRating, Container, Icon, Image, pricesHiddenFor, Price, QuickAdd, SignInForPrices } from 'ui-kit';
 
 // One product given a whole band: its photo set on a wide pale plinth, with its name, price, rating (a reviews app's;
 // nothing without one), a line from its
@@ -20,26 +20,13 @@ export const styles = `
 & .mr-spot--right > :first-child { order: 2; }
 & .mr-spot-more:hover svg { translate: 4px 0; }
 & .mr-spot-more svg { transition: translate .25s ease; }
-& .mr-spot-stars { display: flex; align-items: center; gap: 8px; margin: var(--uk-space-3) 0 0; font-size: var(--uk-text-xs); color: var(--uk-color-text-muted); }
+& .uk-card-rating { gap: 8px; margin: var(--uk-space-3) 0 0; line-height: inherit; }
+& .uk-card-rating .uk-stars svg { width: 11px; height: 11px; }
 @media (max-width: 900px) {
   & .mr-spot { grid-template-columns: minmax(0, 1fr); }
   & .mr-spot--right > :first-child { order: 0; }
 }
 `;
-
-// A reviews app's rating (product.rating): five stars and the count, read out as one line; nothing without a rating.
-function Rating({ item, t, className }: { item: ProductData; t: Translate; className: string }) {
-  const r = item.rating;
-  if (!r || !(r.count > 0)) return null;
-  const words = t('product.rated', { average: Math.round(r.average * 10) / 10, count: r.count });
-  return (
-    <p className={className}>
-      <Stars average={r.average} size={11} />
-      <span aria-hidden="true">{`(${r.count})`}</span>
-      {words ? <span className="uk-visually-hidden">{words}</span> : null}
-    </p>
-  );
-}
 
 type Props = { t: Translate; site?: SiteInfo; label?: string; product?: ProductData | null; photo_side?: string; quick_add?: string };
 
@@ -64,7 +51,7 @@ export default function ProductSpotlight(p: Props) {
             <p style={{ margin: 'var(--uk-space-3) 0 0', fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-ink)' }}>
               {hidden ? <SignInForPrices pricesHidden={hidden} /> : <Price price={item.price} compare={item.compare_at} labels={{ was: t('product.was'), now: t('product.now') }} />}
             </p>
-            <Rating item={item} t={t} className="mr-spot-stars" />
+            <CardRating rating={item.rating} label={(average, count) => t('product.rated', { average, count })} />
             {line ? <p style={{ margin: 'var(--uk-space-5) 0 0', maxWidth: '36ch', color: 'var(--uk-color-text-muted)' }}>{line}</p> : null}
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--uk-space-4) var(--uk-space-6)', marginTop: 'var(--uk-space-6)' }}>
               {p.quick_add !== 'hide' && !hidden ? <QuickAdd product={item} variant="primary" labels={{ add: t('product.add_to_cart'), choose: '', was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out') }} /> : null}
