@@ -29,7 +29,7 @@ export const styles = `
 & .mr-tile { position: relative; display: block; background: var(--uk-color-surface); transition: background-color .3s ease; }
 & .mr-tile--edge { background: transparent; }
 & .mr-tile--inset { padding: clamp(14px, 2.6vw, 34px); }
-& .mr-tile > .mr-alt { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+& .mr-tile > .mr-alt { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity .45s ease; }
 & .mr-tile--inset > .mr-alt { inset: clamp(14px, 2.6vw, 34px); }
 & .mr-name { margin: 0; font-family: var(--uk-font-body); font-size: var(--uk-text-sm); font-weight: 400; line-height: 1.45; color: var(--uk-color-ink); }
 & .mr-head-side { position: sticky; top: calc(var(--uk-header-sticky, 0px) + var(--uk-space-5)); align-self: start; }
@@ -46,6 +46,7 @@ export const styles = `
   & .mr-head-side { position: static; }
 }
 @media (max-width: 520px) { & .mr-tiles--2 { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (hover:none){& .mr-tile > .mr-alt{display:none}}
 `;
 
 type Props = {
@@ -114,7 +115,7 @@ export default function ProductTiles(p: Props) {
                 <span className="uk-media" style={{ display: 'block', aspectRatio: '1 / 1', background: edge ? 'var(--uk-color-surface)' : 'transparent' }}>
                   {item.image ? <Image image={item.image} alt="" sizes={sizes} priority={own && i < cols} /> : <span style={{ display: 'grid', placeItems: 'center', height: '100%', color: 'var(--uk-color-text-subtle)' }}><Icon name="bag" size={36} /></span>}
                 </span>
-                {alt ? <span className="mr-alt uk-media" style={{ display: 'block' }}><Image image={alt} alt="" sizes={sizes} /></span> : null}
+                {alt ? <span className="mr-alt uk-media"><Image image={alt} alt="" sizes={sizes} /></span> : null}
               </span>
               <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '2px 16px', marginTop: 16 }}>
                 {sub ? <h3 className="mr-name">{item.name}</h3> : <h2 className="mr-name">{item.name}</h2>}
